@@ -2,20 +2,20 @@
 #include <windows.h>
 #include <conio.h>
 #include <time.h>
-#include <stdlib.h>   // ĞÂÔö£º½â¾ö exit º¯Êı±¨´í
+#include <stdlib.h>   // æ–°å¢ï¼šè§£å†³ exit å‡½æ•°æŠ¥é”™
 
-//ÓÎÏ·´°¿Ú
+//æ¸¸æˆçª—å£
 #define FrameX 4
 #define FrameY 4
 #define Frame_height  20
 #define Frame_width   18
 
-//¶¨ÒåÈ«¾Ö±äÁ¿
+//å®šä¹‰å…¨å±€å˜é‡
 int i, j, temp, temp1, temp2;
 int a[80][80] = { 0 };
 int b[4];
 
-//ÉùÃ÷¶íÂŞË¹·½¿éµÄ½á¹¹Ìå
+//å£°æ˜ä¿„ç½—æ–¯æ–¹å—çš„ç»“æ„ä½“
 struct Tetris
 {
     int x;
@@ -24,11 +24,11 @@ struct Tetris
     int next;
     int speed;
     int count;
-    int score;    // ·ÖÊı
-    int level;    // µÈ¼¶
+    int score;    // åˆ†æ•°
+    int level;    // ç­‰çº§
 };
 
-//º¯ÊıÔ­ĞÍÉùÃ÷
+//å‡½æ•°åŸå‹å£°æ˜
 void gotoxy(HANDLE hOut, int x, int y);
 void make_frame();
 void get_flag(struct Tetris*);
@@ -46,7 +46,7 @@ int main()
     return 0;
 }
 
-/******¹â±êÒÆµ½Ö¸¶¨Î»ÖÃ**************************************************************/
+/******å…‰æ ‡ç§»åˆ°æŒ‡å®šä½ç½®**************************************************************/
 void gotoxy(HANDLE hOut, int x, int y)
 {
     COORD pos;
@@ -55,61 +55,61 @@ void gotoxy(HANDLE hOut, int x, int y)
     SetConsoleCursorPosition(hOut, pos);
 }
 
-/******ÖÆ×÷ÓÎÏ·´°¿Ú******************************************************************/
+/******åˆ¶ä½œæ¸¸æˆçª—å£******************************************************************/
 void make_frame()
 {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
 
     gotoxy(hOut, FrameX + Frame_width - 5, FrameY - 2);
-    printf("¶íÂŞË¹·½¿é");
+    printf("ä¿„ç½—æ–¯æ–¹å—");
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 7);
-    printf("**********ÏÂÒ»¸ö·½¿é£º");
+    printf("**********ä¸‹ä¸€ä¸ªæ–¹å—ï¼š");
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 13);
     printf("**********");
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 17);
-    printf("¡ü¼ü£º±äÌå");
+    printf("â†‘é”®ï¼šå˜ä½“");
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 19);
-    printf("¿Õ¸ñ£ºÔİÍ£ÓÎÏ·");
+    printf("ç©ºæ ¼ï¼šæš‚åœæ¸¸æˆ");
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 15);
-    printf("Esc £ºÍË³öÓÎÏ·");
+    printf("Esc ï¼šé€€å‡ºæ¸¸æˆ");
 
     gotoxy(hOut, FrameX, FrameY);
-    printf("¨X");
+    printf("â•”");
     gotoxy(hOut, FrameX + 2 * Frame_width - 2, FrameY);
-    printf("¨[");
+    printf("â•—");
     gotoxy(hOut, FrameX, FrameY + Frame_height);
-    printf("¨^");
+    printf("â•š");
     gotoxy(hOut, FrameX + 2 * Frame_width - 2, FrameY + Frame_height);
-    printf("¨a");
+    printf("â•");
     a[FrameX][FrameY + Frame_height] = 2;
     a[FrameX + 2 * Frame_width - 2][FrameY + Frame_height] = 2;
 
     for (i = 2; i < 2 * Frame_width - 2; i += 2)
     {
         gotoxy(hOut, FrameX + i, FrameY);
-        printf("¨T");
+        printf("â•");
     }
     for (i = 2; i < 2 * Frame_width - 2; i += 2)
     {
         gotoxy(hOut, FrameX + i, FrameY + Frame_height);
-        printf("¨T");
+        printf("â•");
         a[FrameX + i][FrameY + Frame_height] = 2;
     }
     for (i = 1; i < Frame_height; i++)
     {
         gotoxy(hOut, FrameX, FrameY + i);
-        printf("¨U");
+        printf("â•‘");
         a[FrameX][FrameY + i] = 2;
     }
     for (i = 1; i < Frame_height; i++)
     {
         gotoxy(hOut, FrameX + 2 * Frame_width - 2, FrameY + i);
-        printf("¨U");
+        printf("â•‘");
         a[FrameX + 2 * Frame_width - 2][FrameY + i] = 2;
     }
 }
 
-/******ÖÆ×÷¶íÂŞË¹·½¿é********************************************************************/
+/******åˆ¶ä½œä¿„ç½—æ–¯æ–¹å—********************************************************************/
 void make_tetris(struct Tetris* tetris)
 {
     a[tetris->x][tetris->y] = b[0];
@@ -251,7 +251,7 @@ void make_tetris(struct Tetris* tetris)
     }
 }
 
-//******ÅĞ¶ÏÊÇ·ñ¿É¶¯*************************************************************************/
+//******åˆ¤æ–­æ˜¯å¦å¯åŠ¨*************************************************************************/
 int if_moveable(struct Tetris* tetris)
 {
     if (a[tetris->x][tetris->y] != 0)
@@ -306,7 +306,7 @@ int if_moveable(struct Tetris* tetris)
     return 0;
 }
 
-/******Ëæ»ú²úÉú¶íÂŞË¹·½¿éÀàĞÍµÄĞòºÅ**********************************************************/
+/******éšæœºäº§ç”Ÿä¿„ç½—æ–¯æ–¹å—ç±»å‹çš„åºå·**********************************************************/
 void get_flag(struct Tetris* tetris)
 {
     tetris->count++;
@@ -318,7 +318,7 @@ void get_flag(struct Tetris* tetris)
     tetris->next = rand() % 19 + 1;
 }
 
-/******´òÓ¡¶íÂŞË¹·½¿é**********************************************************************/
+/******æ‰“å°ä¿„ç½—æ–¯æ–¹å—**********************************************************************/
 void print_tetris(HANDLE hOut, struct Tetris* tetris)
 {
     for (i = 0; i < 4; i++)
@@ -333,20 +333,20 @@ void print_tetris(HANDLE hOut, struct Tetris* tetris)
             if (a[i][j] == 1 && j > FrameY)
             {
                 gotoxy(hOut, i, j);
-                printf("¡õ");
+                printf("â–¡");
             }
         }
     }
-    // ÓÒ²àÏÔÊ¾·ÖÊı¡¢µÈ¼¶¡¢ËÙ¶È
+    // å³ä¾§æ˜¾ç¤ºåˆ†æ•°ã€ç­‰çº§ã€é€Ÿåº¦
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 1);
-    printf("µÈ¼¶ : %d", tetris->level);
+    printf("ç­‰çº§ : %d", tetris->level);
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 3);
-    printf("·ÖÊı : %d", tetris->score);
+    printf("åˆ†æ•° : %d", tetris->score);
     gotoxy(hOut, FrameX + 2 * Frame_width + 3, FrameY + 5);
-    printf("ËÙ¶È : %dms", tetris->speed);
+    printf("é€Ÿåº¦ : %dms", tetris->speed);
 }
 
-/******Çå³ı¶íÂŞË¹·½¿éµÄºÛ¼£****************************************************************/
+/******æ¸…é™¤ä¿„ç½—æ–¯æ–¹å—çš„ç—•è¿¹****************************************************************/
 void clear_tetris(HANDLE hOut, struct Tetris* tetris)
 {
     for (i = 0; i < 4; i++)
@@ -367,7 +367,7 @@ void clear_tetris(HANDLE hOut, struct Tetris* tetris)
     }
 }
 
-/******ÅĞ¶ÏÊÇ·ñÂúĞĞ²¢É¾³ıÂúĞĞµÄ¶íÂŞË¹·½¿é + ¼Æ·ÖÂß¼­****************************************************/
+/******åˆ¤æ–­æ˜¯å¦æ»¡è¡Œå¹¶åˆ é™¤æ»¡è¡Œçš„ä¿„ç½—æ–¯æ–¹å— + è®¡åˆ†é€»è¾‘****************************************************/
 void del_full(HANDLE hOut, struct Tetris* tetris)
 {
     int k, del_count = 0;
@@ -400,7 +400,7 @@ void del_full(HANDLE hOut, struct Tetris* tetris)
                                 printf("  ");
                                 a[i][k + 1] = 1;
                                 gotoxy(hOut, i, k + 1);
-                                printf("¡õ");
+                                printf("â–¡");
                             }
                         }
                     }
@@ -410,7 +410,7 @@ void del_full(HANDLE hOut, struct Tetris* tetris)
         }
     }
 
-    // ¼Æ·Ö¹æÔò
+    // è®¡åˆ†è§„åˆ™
     switch (del_count)
     {
     case 1: tetris->score += 100; break;
@@ -420,7 +420,7 @@ void del_full(HANDLE hOut, struct Tetris* tetris)
     default: break;
     }
 
-    // Éı¼¶¼ÓËÙ£ºÃ¿1000·ÖÉıÒ»¼¶£¬×îµÍËÙ¶È50ms
+    // å‡çº§åŠ é€Ÿï¼šæ¯1000åˆ†å‡ä¸€çº§ï¼Œæœ€ä½é€Ÿåº¦50ms
     if (tetris->score >= tetris->level * 1000 && tetris->speed > 50)
     {
         tetris->level++;
@@ -428,7 +428,7 @@ void del_full(HANDLE hOut, struct Tetris* tetris)
     }
 }
 
-/******¿ªÊ¼ÓÎÏ·******************************************************************************/
+/******å¼€å§‹æ¸¸æˆ******************************************************************************/
 void start_game()
 {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -437,8 +437,8 @@ void start_game()
 
     tetris->count = 0;
     tetris->speed = 300;
-    tetris->score = 0;   // ³õÊ¼»¯·ÖÊı
-    tetris->level = 1;   // ³õÊ¼»¯µÈ¼¶
+    tetris->score = 0;   // åˆå§‹åŒ–åˆ†æ•°
+    tetris->level = 1;   // åˆå§‹åŒ–ç­‰çº§
 
     while (1)
     {
@@ -520,7 +520,7 @@ void start_game()
                         }
                     }
                 }
-                // ESC ÍË³öÓÎÏ·
+                // ESC é€€å‡ºæ¸¸æˆ
                 if (ch == 27)
                 {
                     system("cls");
@@ -546,18 +546,18 @@ void start_game()
             }
         }
 
-        // ÓÎÏ·½áÊøÅĞ¶Ï
+        // æ¸¸æˆç»“æŸåˆ¤æ–­
         for (i = tetris->y - 2; i < tetris->y + 2; i++)
         {
             if (i == FrameY)
             {
                 system("cls");
                 gotoxy(hOut, 20, 10);
-                printf("ÓÎÏ·½áÊø£¡");
+                printf("æ¸¸æˆç»“æŸï¼");
                 gotoxy(hOut, 20, 12);
-                printf("ÄãµÄ×îÖÕµÃ·Ö£º%d", tetris->score);
+                printf("ä½ çš„æœ€ç»ˆå¾—åˆ†ï¼š%d", tetris->score);
                 gotoxy(hOut, 20, 14);
-                printf("°´ÈÎÒâ¼üÍË³ö...");
+                printf("æŒ‰ä»»æ„é”®é€€å‡º...");
                 (void)_getch();
                 return;
             }
@@ -568,4 +568,4 @@ void start_game()
         tetris->y = FrameY + 10;
         clear_tetris(hOut, tetris);
     }
-}
+}// æ–°å¢ï¼šè®¡åˆ†ç³»ç»ŸåŠŸèƒ½
